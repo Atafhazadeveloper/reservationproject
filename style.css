@@ -1,0 +1,9 @@
+body {
+  font-family: Arial;
+  padding: 40px;
+}
+
+input, select, button {
+  margin: 5px;
+  padding: 6px;
+}

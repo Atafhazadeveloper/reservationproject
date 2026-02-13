@@ -1,0 +1,20 @@
+{
+  "name": "reservation-project",
+  "version": "1.0.0",
+  "description": "Appointment scheduling app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": "18.x"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.20.4",
+    "express": "^4.22.1",
+    "pg": "^8.18.0"
+  }
+}
