@@ -77,7 +77,6 @@ app.post("/book", async (req, res) => {
   }
 });
 
-<<<<<<< HEAD
 /* ---------- REGISTER USER ---------- */
 app.post("/register", async (req, res) => {
   const { id, passcode, adminKey } = req.body;
@@ -99,8 +98,6 @@ app.post("/register", async (req, res) => {
 });
 
 
-=======
->>>>>>> 88e6bbf0762264dd5849d1a84e3541244e8c57ce
 /* ---------- START SERVER ---------- */
 const PORT = process.env.PORT || 3000;
 
