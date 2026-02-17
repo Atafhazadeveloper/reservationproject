@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+</head>
+<body>
+
+<h2>Create New User</h2>
+
+<input id="newId" placeholder="User ID">
+<input id="newPass" placeholder="Passcode">
+<input id="adminKey" placeholder="Admin Key">
+<button onclick="createUser()">Create User</button>
+
+<p id="result"></p>
+
+<script>
+function createUser() {
+  fetch("/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      id: document.getElementById("newId").value,
+      passcode: document.getElementById("newPass").value,
+      adminKey: document.getElementById("adminKey").value
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("result").innerText =
+      data.success ? "User created" : data.message;
+  });
+}
+</script>
+
+</body>
+</html>

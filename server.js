@@ -77,6 +77,27 @@ app.post("/book", async (req, res) => {
   }
 });
 
+/* ---------- REGISTER USER ---------- */
+app.post("/register", async (req, res) => {
+  const { id, passcode, adminKey } = req.body;
+
+  // Simple admin protection
+  if (adminKey !== process.env.ADMIN_KEY) {
+    return res.json({ success: false, message: "Unauthorized" });
+  }
+
+  try {
+    await pool.query(
+      "INSERT INTO users (id, passcode) VALUES ($1, $2)",
+                     [id, passcode]
+    );
+    res.json({ success: true });
+  } catch (error) {
+    res.json({ success: false, message: "User already exists" });
+  }
+});
+
+
 /* ---------- START SERVER ---------- */
 const PORT = process.env.PORT || 3000;
 
